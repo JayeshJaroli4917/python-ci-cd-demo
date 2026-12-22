@@ -1,5 +1,5 @@
 import pytest 
-from app.main import func
+from main import func
 
 @pytest.mark.parametrize(
     "a", "b", "want",
