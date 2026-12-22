@@ -5,7 +5,7 @@ permissions:
     contents: read
 
 jobs:
-    test:
+    Run:
         runs-on: ubuntu-latest
         steps:
             - name: checkout repo
@@ -18,3 +18,14 @@ jobs:
 
             - name: run the python file
               run: python main.py
+
+    test:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: check repo
+              uses: actions/checkout@v4
+
+            - name: test case
+              run: python -m pytest -v
+              
