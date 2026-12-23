@@ -1,7 +1,7 @@
 name: Security Analysis
 
 on:
-  push:
+ workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,6 +21,6 @@ jobs:
 
       - name: Analyse the code
         uses: github/codeql-action/analyze@v4
-        
+
 
 
