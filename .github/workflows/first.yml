@@ -1,19 +1,14 @@
-name: first workflow
+name: FastAPI CI
+
 on: push
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
-    strategy:
-       matrix:
-        python-version: ["3.11", "3.12"]
-        include:
-        - python-version: "3.12"
-          experimental: true
-
     steps:
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: ${{ matrix.python-version }}
+      - name: Connect to database
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          python -c "import os; print('Database password configured:', bool(os.getenv('DB_PASSWORD')))"
