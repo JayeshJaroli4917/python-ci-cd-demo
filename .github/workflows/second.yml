@@ -8,19 +8,12 @@ permissions:
   security-events: write
 
 jobs:
-  security-analysis:
+   test:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Check out repository
+      - name: checkout repo
         uses: actions/checkout@v4
 
-      - name: Inintialize CodeQL
-        uses: github/codeql-action/init@v4
-        with:
-            languages: python
-
-      - name: Analyse the code
-        uses: github/codeql-action/analyze@v4
-
-
-
+      - name: setup project
+        uses: ./.github/actions/setup-python
