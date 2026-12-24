@@ -1,6 +1,7 @@
 name: Security Analysis
 
 on:
+ push:
  workflow_dispatch:
 
 permissions:

@@ -9,6 +9,4 @@ runs:
       with:
         python-version: '3.12'
 
-    - name: Display Python version
-      shell: bash
-      run: python --version
+   
