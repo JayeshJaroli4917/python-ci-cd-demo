@@ -28,6 +28,15 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -v
+      
+      - name: Run bandit
+        run: bandit -r .
+
+      - name: Run Ruff
+        run: ruff check .
+
+      - name: Run pip-audit
+        run: pip-audit -r requirements.text
 
   docker:
     needs: test
