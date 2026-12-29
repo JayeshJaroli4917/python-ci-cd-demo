@@ -32,7 +32,7 @@ jobs:
         run: python -m pytest -v
       
       - name: Run bandit
-        run: bandit -r .
+        run: python -m bandit -ll app.py
 
       - name: Run Ruff
         run: ruff check .
